@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid</title>
+    <style>
+        .container {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, 200px) 50px 50px;
+        }
+
+        .box {
+            background-color: gray;
+            padding: 10px;
+            text-align: center;
+        }
+
+        #sidebar {
+            grid-row: span 5;
+        }
+
+        .orange {
+            background-color: rgb(232, 81, 26);
+        }
+
+        .footer {
+            grid-column: span 3;
+        }
+
+       @media screen and (max-width: 576px) {
+    .container {
+        /* 2 column layout */
+        grid-template-columns: repeat(2, 1fr); 
+        
+        /* Row height auto kora bhalo jate box gulo thikmoto thake */
+        grid-template-rows: auto; 
+        gap: 10px;
+    }
+
+    #sidebar {
+        /* Sidebar-er span 5 bondho kore 1 column-e niye asa */
+        grid-row: span 1; 
+    }
+
+    .footer {
+        /* 2 column layout e full width pabar jonno span 2 */
+        grid-column: span 2; 
+    }
+}
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div id="sidebar" class="box">box1</div>
+        <div class="box">box2</div>
+        <div class="box">box3</div>
+        <div class="box">box4</div>
+        <div class="box">box5</div>
+        <div class="box orange">box6</div>
+        <div class="box orange">box7</div>
+        <div class="box ">box8</div>
+        <div class="box orange">box9</div>
+        <div class="box orange">box10</div>
+        <div class="box footer">box11</div>
+        <div class="box footer">box12</div>
+    </div>
+</body>
+
+</html>
